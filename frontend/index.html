@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dispute Triage – Capstone Prototype</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <h1>Dispute Triage – First Response Within SLA</h1>
+  <p class="subtitle">Risk Score | Priority | SLA | Bottleneck | Auto Response</p>
+</header>
+
+<main>
+  <button id="loadData">Load Data From Backend</button>
+  <button id="downloadCSV">Download CSV</button>
+
+  <section class="filters">
+    <h3>Filters</h3>
+
+    <label>Channel:
+      <select id="filterChannel">
+        <option value="">All</option>
+        <option value="upi">UPI</option>
+        <option value="atm">ATM</option>
+        <option value="mobile app">Mobile App</option>
+        <option value="netbanking">NetBanking</option>
+        <option value="phone banking">Phone Banking</option>
+        <option value="branch">Branch</option>
+        <option value="email">Email</option>
+        <option value="other">Other</option>
+      </select>
+    </label>
+
+    <label>Priority:
+      <select id="filterPriority">
+        <option value="">All</option>
+        <option value="L0">L0</option>
+        <option value="L1">L1</option>
+        <option value="L2">L2</option>
+        <option value="L3">L3</option>
+      </select>
+    </label>
+
+    <label>Search Case ID:
+      <input type="text" id="searchID" placeholder="Enter ID">
+    </label>
+
+    <button onclick="applyFilters()">Apply Filters</button>
+  </section>
+
+  <section class="kpis">
+    <div class="kpi-box">Total Cases: <span id="kpiTotal">0</span></div>
+    <div class="kpi-box">High Risk: <span id="kpiHigh">0</span></div>
+    <div class="kpi-box">Avg Days Open: <span id="kpiAvg">0</span></div>
+    <div class="kpi-box">Top Bottleneck: <span id="kpiBottle">-</span></div>
+  </section>
+
+  <section class="table-section">
+    <table id="casesTable">
+      <thead>
+        <tr>
+          <th>ID</th><th>Channel</th><th>Type</th>
+          <th>Amount</th><th>Days</th><th>Stage</th>
+          <th>Risk</th><th>Priority</th><th>SLA</th><th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="selected-section">
+    <h2>Selected Case – Auto Response</h2>
+    <div id="selectedCase"></div>
+    <div class="logs">
+      <h3>Notifications Log</h3>
+      <div id="logBox"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>HDFC Capstone – Dispute Triage Prototype</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
